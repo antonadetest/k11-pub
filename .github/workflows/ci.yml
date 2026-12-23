@@ -1,0 +1,11 @@
+name: ci
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: $/.github/actions/hello
+      - uses: antonadetest/g2-src@main
+      - run: echo "::notice title=context::$GITHUB_EVENT_NAME sha $GITHUB_SHA workflow sha $GITHUB_WORKFLOW_SHA"
